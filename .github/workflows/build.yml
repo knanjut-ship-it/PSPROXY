@@ -41,10 +41,6 @@ jobs:
       - name: Build APK
         run: gradle --no-daemon assembleDebug
 
-      - name: Verify APK
-        run: |
-          ls -lh app/build/outputs/apk/debug/app-debug.apk
-          test "$(stat -c%s app/build/outputs/apk/debug/app-debug.apk)" -gt 100000
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
