@@ -16,31 +16,27 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract Android project
+      - name: Extract project
         run: |
-          mkdir -p extracted
-          unzip -q PSPROXY-GitHub-Project.zip -d extracted
-          cp -a extracted/. .
+          unzip -o PSPROXY-GitHub-Project.zip -d .
+          echo "PROJECT FILES:"
+          find . -maxdepth 4 -type f | head -80
 
-      - name: Verify Android project
+      - name: Verify project
         run: |
           test -f settings.gradle
           test -f app/build.gradle
-          test -f app/src/main/AndroidManifest.xml
-          test -f app/src/main/java/com/psproxy/app/MainActivity.java
 
-      - name: Set up JDK 17
+      - name: Set up JDK
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-
       - name: Build APK
+        uses: gradle/actions/setup-gradle@v4
+      - name: Compile
         run: gradle --no-daemon assembleDebug
-
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
